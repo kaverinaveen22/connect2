@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CONNECT - Curated weekend getaways with friends & family. All-inclusive trips filled with adventure, music, food & memories starting at just ₹999!"/>
+  <title>CONNECT • Weekend Getaways & Epic Adventures</title>
+
+  <!-- Poppins Font (same as Reg.html) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1E40AF;
+      --accent: #10B981;
+      --accent-dark: #059669;
+      --warning: #F59E0B;
+      --bg-light: #F9FAFB;
+      --bg-white: #FFFFFF;
+      --text-dark: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+      --border-radius: 20px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e0e7ff 100%);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; height: 4px;
+      background: var(--accent);
+      width: 0%; z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Header - CONNECT Gradient Logo Preserved */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.95);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff4d8d, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(37,99,235,0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .slideshow {
+      position: absolute;
+      inset: 0;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 2rem;
+    }
+    .hero h1 {
+      font-size: 4.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: white;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    .hero p {
+      font-size: 1.6rem;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Dots & Scroll Hint */
+    .dots {
+      position: absolute;
+      bottom: 50px;
+      display: flex;
+      gap: 12px;
+      z-index: 3;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.4);
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      font-size: 2.2rem;
+      color: white;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      z-index: 3;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-20px); }
+      60% { transform: translateY(-10px); }
+    }
+
+    /* Sections */
+    .section {
+      padding: 120px 5%;
+      position: relative;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+    }
+    .lead {
+      text-align: center;
+      font-size: 1.3rem;
+      max-width: 750px;
+      margin: 0 auto 4rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(37,99,235,0.15);
+    }
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Events */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .event-card {
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      border: 1px solid var(--border);
+    }
+    .event-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(37,99,235,0.18);
+    }
+    .event-img {
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+    .event-info {
+      padding: 2rem;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .tag.live {
+      background: var(--accent);
+      color: white;
+    }
+    .tag.soon {
+      background: #E5E7EB;
+      color: var(--text-muted);
+    }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 1rem 0;
+    }
+    .arrow {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .coming-soon {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    #particles { position: fixed; inset: 0; z-index: -1; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 3.2rem; }
+      .hero p { font-size: 1.3rem; }
+      .hero-content { padding: 1.5rem; }
+      .section { padding: 80px 5%; }
+      h2 { font-size: 2.5rem; }
+      .event-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div id="particles"></div>
+
+  <header class="header">
+    <div class="logo">CONNECT</div>
+  </header>
+
+  <section class="hero">
+    <div class="slideshow">
+      <div class="slide active" style="background-image: url('https://imagine-public.x.ai/imagine-public/images/79c71805-caf8-405d-bcd9-1fc25fcd5222.png?cache=1');"></div>
+      <div class="slide" style="background-image: url('https://imagine-public.x.ai/imagine-public/images/79a9f50c-a534-461e-b283-1a78d927a92c.png?cache=1');"></div>
+      <div class="slide" style="background-image: url('https://imagine-public.x.ai/imagine-public/images/8952e2d8-5122-4122-b17e-753bc53e31f2.png?cache=1');"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1>Best Weekend<br>Getaways</h1>
+      <p>Short Escapes |  Epic Stories | Unforgettable memories</p>
+      <a href="fnf.html" class="btn-primary" style="font-size: 1.2rem; padding: 1.1rem 3rem;">Register for FnF</a>
+    </div>
+
+    <div class="dots">
+      <span class="dot active" onclick="currentSlide(0)"></span>
+      <span class="dot" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+    </div>
+
+    <div class="scroll-hint" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'})">↓</div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="container">
+      <h2>we CONNECT you</h2>
+      <p class="lead">We create magical weekend getaways for friends, families, and adventure lovers.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Pathways</h3>
+          <p>We build meaningful routes between individuals, teams, and ideas — not just connections.</p>
+        </div>
+        <div class="card">
+          <h3>Possibilities</h3>
+          <p>Whether it's conversations, shared interests, or new opportunities, we help people discover what they can achieve when they meet the right minds at the right moment.</p>
+        </div>
+        <div class="card">
+          <h3>Humans</h3>
+          <p>Connect isn’t about technology alone — it’s about people. Experiences that feel natural, warm, and genuinely human.</strong> per person</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="all-inclusive" class="section all-inclusive">
+    <div class="container">
+      <h2>All Inclusive</h2>
+      <p class="lead">Everything you need for the perfect getaway, all in one package</p>
+      <div class="grid">
+        <div class="card">
+          <h3>🍽️ Food</h3>
+          <p>Fresh, home-style meals made by us with care — simple, warm, and satisfying.</p>
+        </div>
+        
+        <div class="card">
+          <h3>🏨 Stay</h3>
+          <p>Premium, cozy stays for couples — and smart, economical options for solo travelers.</p>
+        </div>
+
+<div class="card">
+          <h3>🚐 Travel</h3>
+          <p>Reach the provided pickup point, and we’ll handle everything from there. Just relax and enjoy.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="section events">
+    <div class="container">
+      <h2>Upcoming Events</h2>
+      <div class="event-grid">
+        <a href="fnf.html" class="event-card">
+          <div class="event-img" style="background-image: url('./images/6.jpeg')"></div>
+          <div class="event-info">
+            <span class="tag live">LIVE BOOKING</span>
+            <h3>FnF – Friends & Family Getaway</h3>
+            <p>6th December 2025 • 30–40 spots</p>
+            <p class="price">From ₹999/person</p>
+            <span class="arrow">Register Now</span>
+          </div>
+        </a>
+
+        <div class="event-card coming-soon">
+          <div class="event-img" style="background-image: url('./images/7.jpeg')"></div>
+          <div class="event-info">
+            <span class="tag soon">COMING SOON</span>
+            <h3>New Year Bash 2026</h3>
+            <p>31st Dec – 1st Jan • Epic Celebration</p>
+            <p class="price">Details dropping soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Slideshow
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => d.classList.remove('active'));
+      slideIndex = (n + slides.length) % slides.length;
+      slides[slideIndex].classList.add('active');
+      dots[slideIndex].classList.add('active');
+    }
+
+    function currentSlide(n) { showSlide(n); }
+
+    setInterval(() => {
+      slideIndex++;
+      showSlide(slideIndex);
+    }, 5000);
+
+    // Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    // Particles (subtle blue theme)
+    particlesJS('particles', {
+      particles: {
+        number: { value: 70 },
+        color: { value: "#2563EB" },
+        opacity: { value: 0.3, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 150, color: "#2563EB", opacity: 0.15, width: 1 },
+        move: { enable: true, speed: 2 }
+      },
+      interactivity: { events: { onhover: { enable: true, mode: "repulse" } } },
+      retina_detect: true
+    });
+  </script>
+</body>
+</html>

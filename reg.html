@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FnF Weekend Getaway • Registration</title>
+
+  <!-- Original Poppins Font from your first Reg.html -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1E40AF;
+      --accent: #10B981;
+      --accent-dark: #059669;
+      --warning: #F59E0B;
+      --bg-light: #F9FAFB;
+      --bg-white: #FFFFFF;
+      --text-dark: #111827;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+      --border-radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif; /* Original font restored */
+      background: linear-gradient(135deg, #f5f7fa 0%, #e0e7ff 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; height: 4px;
+      background: var(--accent);
+      width: 0%; z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Header - Original Gradient CONNECT Logo */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff4d8d, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .back-btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .back-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      text-align: center;
+      padding: 160px 20px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(16,185,129,0.3), transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(255,77,141,0.2), transparent 50%);
+      opacity: 0.4;
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+    .hero .subtitle {
+      font-size: 1.4rem;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    /* Container & Cards */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .card {
+      background: var(--bg-white);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      margin: 30px 0;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    label { 
+      display: block; 
+      margin: 20px 0 10px; 
+      font-weight: 600; 
+      color: var(--text-dark); 
+    }
+    input, select {
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: var(--transition);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+    }
+
+    .radio-group, .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .radio-group label, .checkbox-group label {
+      background: var(--bg-light);
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 500;
+      border: 2px solid transparent;
+    }
+    .radio-group input:checked + span,
+    .checkbox-group input:checked + span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      font-weight: bold;
+    }
+    .radio-group label:hover, .checkbox-group label:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    button {
+      width: 100%;
+      padding: 18px;
+      margin-top: 30px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 25px rgba(37,99,235,0.3);
+    }
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(37,99,235,0.4);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 30px 0;
+      font-size: 1.1rem;
+      background: var(--bg-light);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .price-table th {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+    }
+    .price-table td {
+      padding: 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Success Popup */
+    #successOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(12px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+    .success-popup {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 90%;
+      width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      border: 3px solid var(--accent);
+    }
+    .success-popup .check {
+      font-size: 5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .success-popup h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff4d8d, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 20px 0;
+    }
+    .success-popup p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+      color: var(--text-muted);
+    }
+    .success-popup .highlight { color: var(--accent); font-weight: 700; }
+    .success-popup button {
+      margin-top: 30px;
+      padding: 16px 50px;
+      font-size: 1.3rem;
+      width: auto;
+      border-radius: 50px;
+    }
+
+    #particles { position: fixed; inset: 0; z-index: -1; }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.8rem; }
+      .hero .subtitle { font-size: 1.2rem; }
+      .card { padding: 30px 25px; }
+      .radio-group, .checkbox-group { grid-template-columns: 1fr; }
+      .logo { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div id="particles"></div>
+
+  <header>
+    <div class="logo">CONNECT</div>
+    <a href="index.html" class="back-btn">Back to Home</a>
+  </header>
+
+  <div class="hero">
+    <h1>Friends & Family Getaway</h1>
+    <p class="subtitle"><strong>6th December 2025 • Limited Spots</strong></p>
+  </div>
+
+  <div class="container">
+    <!-- Phone Card -->
+    <div class="card visible" id="phoneCard">
+      <h2>Your Phone Number</h2>
+      <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" maxlength="10">
+<span style="color: blue; font-size: 0.9em;">To Edit details, enter same Phone number and just fill the form again</span>
+      <button onclick="proceedToTravel()">Continue</button>
+    </div>
+
+    <!-- Full Form -->
+    <div id="mainForm" style="display:none;">
+      <div class="card">
+        <h2>Your Details</h2>
+        <label>Your Name *</label>
+        <input type="text" id="name1" required placeholder="Full name">
+        <label>Your Gender *</label>
+        <select id="gender1" required>
+          <option value="">Select gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+
+        <label style="margin-top:30px;">How are you joining us?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="type" value="Single" required> <span>I'm coming Solo</span></label>
+          <label><input type="radio" name="type" value="Couple"> <span>Coming with my Partner</span></label>
+        </div>
+
+        <div id="coupleSection" class="hidden">
+          <hr style="border-color:var(--border);margin:40px 0;">
+          <h3 style="color:var(--primary);text-align:center;margin-bottom:20px;font-weight:600;">Partner's Details</h3>
+          <label>Partner's Name *</label>
+          <input type="text" id="name2" placeholder="Partner's full name">
+          <label>Partner's Gender *</label>
+          <select id="gender2">
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- All Other Cards - Content 100% Unchanged -->
+      <div class="card"><h2>Treasure Hunt (4PM - 6PM)</h2><p>Want to join?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="treasure1" value="Interested" required> <span>Yes, I'm in!</span></label>
+          <label><input type="radio" name="treasure1" value="Not Interested"> <span>No thanks</span></label>
+        </div>
+        <div class="radio-group hidden" id="treasure2Group">
+          <label><input type="radio" name="treasure2" value="Interested"> <span>Partner: Yes!</span></label>
+          <label><input type="radio" name="treasure2" value="Not Interested"> <span>Partner: No thanks</span></label>
+        </div>
+      </div>
+
+      <div class="card"><h2>Game of the Day (9PM - 10PM)</h2><p>Choose one Exciting game</p>
+        <div class="radio-group">
+          <label><input type="radio" name="game1" value="Murder Mystery" required> <span>Murder Mystery</span></label>
+          <label><input type="radio" name="game1" value="Mafia"> <span>Mafia</span></label>
+          <label><input type="radio" name="game1" value="Not Interested"> <span>Not interested</span></label>
+        </div>
+        <div class="radio-group hidden" id="game2Group">
+          <label><input type="radio" name="game2" value="Murder Mystery"> <span>Partner: Murder Mystery</span></label>
+          <label><input type="radio" name="game2" value="Mafia"> <span>Partner: Mafia</span></label>
+          <label><input type="radio" name="game2" value="Not Interested"> <span>Partner: Not interested</span></label>
+        </div>
+      </div>
+
+      <div class="card"><h2>Board Games (6:30PM - 8PM)</h2><p>Pick your favorites - you choose Multiple</p>
+        <div class="checkbox-group">
+          <label><input type="checkbox" class="board1" value="Chess"> <span>Chess</span></label>
+	  <label><input type="checkbox" class="board1" value="Scotland Yard"> <span>Scotland Yard</span></label>
+	  <label><input type="checkbox" class="board1" value="Monopoly"> <span>Monopoly</span></label>
+          <label><input type="checkbox" class="board1" value="Ludo"> <span>Ludo</span></label>
+          <label><input type="checkbox" class="board1" value="UNO Cards"> <span>UNO</span></label>
+          <label><input type="checkbox" class="board1" value="Not interested"> <span>None</span></label>
+        </div>
+        <div class="checkbox-group hidden" id="board2Group">
+          <small style="color:var(--primary);">Partner's choices:</small><br><br>
+          <label><input type="checkbox" class="board2" value="Chess"> <span>Chess</span></label>
+          <label><input type="checkbox" class="board2" value="Monopoly"> <span>Monopoly</span></label>
+          <label><input type="checkbox" class="board2" value="Ludo"> <span>Ludo</span></label>
+          <label><input type="checkbox" class="board2" value="UNO Cards"> <span>UNO</span></label>
+          <label><input type="checkbox" class="board2" value="Othello"> <span>Othello</span></label>
+          <label><input type="checkbox" class="board2" value="Strike 4"> <span>Strike 4</span></label>
+          <label><input type="checkbox" class="board2" value="Not interested"> <span>None</span></label>
+        </div>
+      </div>
+
+      <div class="card"><h2>Playing Cards (6:30PM - 8PM)</h2><p>Pick your favorites - you choose Multiple</p><p style="color: red; margin-bottom: 0;">Strictly No Money</p>
+        <div class="checkbox-group">
+          <label><input type="checkbox" class="cards1" value="Poker"> <span>Poker</span></label>
+          <label><input type="checkbox" class="cards1" value="Bluff"> <span>Bluff</span></label>
+          <label><input type="checkbox" class="cards1" value="Rummy"> <span>Rummy</span></label>
+          <label><input type="checkbox" class="cards1" value="Not interested"> <span>None</span></label>
+        </div>
+        <div class="checkbox-group hidden" id="cards2Group">
+          <small style="color:var(--primary);">Partner's choices:</small><br><br>
+          <label><input type="checkbox" class="cards2" value="Poker"> <span>Poker</span></label>
+          <label><input type="checkbox" class="cards2" value="Bluff"> <span>Bluff</span></label>
+          <label><input type="checkbox" class="cards2" value="Rummy"> <span>Rummy</span></label>
+          <label><input type="checkbox" class="cards2" value="Not interested"> <span>None</span></label>
+        </div>
+      </div>
+
+      <div class="card" id="photoSection">
+        <h2>Professional Photo Shoot</h2>
+        <p>Add a professional photoshoot session</p>
+<p style="color: Green; margin-bottom: 0;">30 min slot for Rs199</p>
+
+        <div class="radio-group">
+          <label><input type="radio" name="photoInterest" value="Interested" onchange="togglePhotoSlots()"> <span>Yes, I want it!</span></label>
+          <label><input type="radio" name="photoInterest" value="Not Interested" onchange="togglePhotoSlots()" checked> <span>No thanks</span></label>
+        </div>
+        <div id="photoSlotSelection" class="hidden" style="margin-top: 25px;">
+          <label style="font-weight: 600; color: var(--primary);">Choose your time slot</label>
+          <select id="photoSlot" style="margin-top: 10px;">
+            <option value="">Loading available slots...</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Travel Card -->
+      <div class="card" id="travelCard">
+        <h2>Travel to Venue</h2>
+        <p>How will you reach?</p>
+        <div class="radio-group">
+          <label><input type="radio" name="travel" value="Self" required> <span>I'll arrange my own</span></label>
+          <label><input type="radio" name="travel" value="Provided"> <span>Please arrange transport<br><span style="color: blue; font-size: 0.9em;">You will be charged Rs 200 extra</span></span></label>
+        </div>
+      </div>
+
+      <!-- Cooking Assistance Card -->
+      <div class="card">
+        <h2>Would you like to assist us in cooking?</h2>
+        <p>Help us prepare the meals - it'll be fun!</p>
+        <div class="radio-group">
+          <label><input type="radio" name="cooking" value="Sure, why not?" required> <span>Sure, why not?</span></label>
+          <label><input type="radio" name="cooking" value="Nah! I will just eat"> <span>Nah! I will just eat</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Registration Fee</h2>
+        <table class="price-table">
+          <tr><th>Plan</th><th>Price</th></tr>
+          <tr><td>Single – Self Travel</td><td>₹999</td></tr>
+          <tr><td>Single – With Travel</td><td>₹1,199</td></tr>
+          <tr><td>Couple – Self Travel</td><td>₹2,199</td></tr>
+          <tr><td>Couple – With Travel</td><td>₹2,399</td></tr>
+          <tr style="background: #FFF3CD;"><td><strong>Photo Shoot (Add-on)</strong></td><td><strong>₹199</strong></td></tr>
+        </table>
+        <p style="text-align:center; color:var(--primary); font-weight:bold; font-size:1.3rem; margin-top:25px;">
+          Payment link will be sent on WhatsApp shortly
+        </p>
+        <button onclick="saveData()">Complete Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div id="successOverlay">
+    <div class="success-popup">
+      <div class="check">Done</div>
+      <h2>Registration Successful!</h2>
+      <p>Congratulations! Your spot is <span class="highlight">confirmed</span></p>
+      <p>Payment link will be sent on WhatsApp shortly</p>
+      <button onclick="location.href='fnf.html'">Back to itinerary</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqolRnI_hIXwElU0qutrWjwD1bmU_muAGSJCgS_mmS-nEYmAL5M2G5nF3tHQWJ5dXmmg/exec";
+    let userPhone = "";
+
+    function proceedToTravel() {
+      userPhone = document.getElementById("phone").value.trim();
+      if (!/^\d{10}$/.test(userPhone)) return alert("Please enter a valid 10-digit number");
+      document.getElementById("phoneCard").style.display = "none";
+      document.getElementById("mainForm").style.display = "block";
+      
+      setTimeout(() => {
+        document.querySelectorAll("#mainForm .card").forEach((card, i) => {
+          setTimeout(() => card.classList.add("visible"), i * 150);
+        });
+      }, 100);
+
+      window.scrollTo({top: document.getElementById("mainForm").offsetTop - 100, behavior: "smooth"});
+      loadSlots();
+      
+      document.querySelectorAll("input[name='type']").forEach(radio => {
+        radio.addEventListener("change", () => {
+          const isCouple = radio.value === "Couple";
+          document.querySelectorAll("#coupleSection, #treasure2Group, #game2Group, #board2Group, #cards2Group").forEach(el => el.classList.toggle("hidden", !isCouple));
+        });
+      });
+    }
+
+    function loadSlots() {
+      fetch(`${SCRIPT_URL}?action=slots`)
+        .then(r => r.json())
+        .then(data => {
+          const sel = document.getElementById("photoSlot");
+          sel.innerHTML = '<option value="">Choose your time slot</option>';
+          data.forEach(slot => {
+            const option = document.createElement('option');
+            option.value = slot.time;
+            option.textContent = slot.status === "Booked" ? `${slot.time} (Booked)` : slot.time;
+            option.disabled = slot.status === "Booked";
+            if (slot.status === "Booked") {
+              option.style.color = "#999";
+              option.style.backgroundColor = "#f0f0f0";
+            }
+            sel.appendChild(option);
+          });
+        });
+    }
+
+    function togglePhotoSlots() {
+      const interested = document.querySelector("input[name='photoInterest']:checked")?.value === "Interested";
+      document.getElementById("photoSlotSelection").classList.toggle("hidden", !interested);
+      if (!interested) {
+        document.getElementById("photoSlot").value = "";
+      }
+    }
+
+    function saveData() {
+      const isCouple = document.querySelector("input[name='type']:checked")?.value === "Couple";
+      const photoInterested = document.querySelector("input[name='photoInterest']:checked")?.value === "Interested";
+
+      if (!document.getElementById("name1").value.trim()) return alert("Enter your name");
+      if (!document.getElementById("gender1").value) return alert("Select your gender");
+      if (!document.querySelector("input[name='type']:checked")) return alert("Select Solo or Couple");
+      if (isCouple && !document.getElementById("name2").value.trim()) return alert("Enter partner's name");
+      if (isCouple && !document.getElementById("gender2").value) return alert("Select partner's gender");
+      if (!document.querySelector("input[name='travel']:checked")) return alert("Please select a travel option");
+      if (!document.querySelector("input[name='cooking']:checked")) return alert("Please select cooking preference");
+      if (photoInterested && !document.getElementById("photoSlot").value) return alert("Please select a photo shoot time slot");
+
+      const payload = {
+        action: "save",
+        phone: userPhone,
+        name1: document.getElementById("name1").value.trim(),
+        gender1: document.getElementById("gender1").value,
+        type: document.querySelector("input[name='type']:checked").value,
+        name2: document.getElementById("name2").value?.trim() || "",
+        gender2: document.getElementById("gender2").value || "",
+        treasure1: document.querySelector("input[name='treasure1']:checked")?.value,
+        treasure2: document.querySelector("input[name='treasure2']:checked")?.value,
+        game1: document.querySelector("input[name='game1']:checked")?.value,
+        game2: document.querySelector("input[name='game2']:checked")?.value,
+        board1: Array.from(document.querySelectorAll(".board1:checked")).map(c => c.value),
+        board2: Array.from(document.querySelectorAll(".board2:checked")).map(c => c.value),
+        cards1: Array.from(document.querySelectorAll(".cards1:checked")).map(c => c.value),
+        cards2: Array.from(document.querySelectorAll(".cards2:checked")).map(c => c.value),
+        photoInterest: document.querySelector("input[name='photoInterest']:checked")?.value || "Not Interested",
+        photoSlot: photoInterested ? document.getElementById("photoSlot").value : "",
+        travel: document.querySelector("input[name='travel']:checked").value,
+        cooking: document.querySelector("input[name='cooking']:checked").value
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+        headers: {"Content-Type": "application/json"}
+      })
+      .then(() => document.getElementById("successOverlay").style.display = "flex")
+      .catch(() => document.getElementById("successOverlay").style.display = "flex");
+    }
+
+    // Particles + Scroll Progress
+    particlesJS('particles', {
+      particles: { number: { value: 60 }, color: { value: "#2563EB" }, opacity: { value: 0.3 }, size: { value: 3 }, line_linked: { enable: true, color: "#2563EB", opacity: 0.2 } },
+      interactivity: { events: { onhover: { enable: true, mode: "repulse" } } }
+    });
+
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progressBar').style.width = scrolled + '%';
+    });
+
+    loadSlots();
+  </script>
+</body>
+</html>

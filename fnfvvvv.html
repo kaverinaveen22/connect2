@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends & Family Gathering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1E40AF;
+            --accent: #10B981;
+            --accent-dark: #059669;
+            --warning: #F59E0B;
+            --bg-light: #F9FAFB;
+            --bg-white: #FFFFFF;
+            --text-dark: #111827;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.2s ease;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        /* Hero Header with Parallax Effect */
+        .hero-header {
+            background: var(--primary);
+            color: white;
+            padding: 80px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: -50px;
+        }
+        
+        .hero-header::before {
+            display: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            font-weight: 500;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Enhanced Section Styling */
+        .section {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--bg-light);
+        }
+        
+        .section-icon {
+            font-size: 2.5em;
+            color: var(--accent);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        
+        /* Enhanced Image Slider */
+        .slider-container {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 400px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6em;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide:nth-child(2) {
+            background: var(--accent);
+        }
+        
+        .slide:nth-child(3) {
+            background: var(--primary-dark);
+        }
+        
+        .slide:nth-child(4) {
+            background: var(--warning);
+        }
+        
+        .slide:nth-child(5) {
+            background: var(--accent-dark);
+        }
+        
+        .slide::after {
+            display: none;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 10;
+            color: var(--text-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .slider-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .slider-btn.prev { left: 30px; }
+        .slider-btn.next { right: 30px; }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #D1D5DB;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dot:hover {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        .dot.active {
+            background: var(--primary);
+            width: 40px;
+            border-radius: 5px;
+        }
+        
+        .location-description p {
+            font-size: 1.1em;
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        
+        .location-description p:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* Enhanced Stay Cards with Gradient Borders */
+        .stay-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 35px;
+        }
+        
+        .stay-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid var(--border);
+        }
+        
+        .stay-card::before {
+            display: none;
+        }
+        
+        .stay-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .stay-image {
+            width: 100%;
+            height: 280px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6em;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stay-card:nth-child(2) .stay-image {
+            background: var(--accent);
+        }
+        
+        .stay-content {
+            padding: 30px;
+        }
+        
+        .stay-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .stay-description {
+            color: var(--text-muted);
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .stay-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .stay-features li {
+            padding: 10px 0;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95em;
+            transition: var(--transition);
+        }
+        
+        .stay-features li:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .stay-features li:before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+        
+        /* Enhanced Timeline Schedule */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--border);
+        }
+        
+        .day-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: var(--text-dark);
+            margin: 30px 0 18px 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .day-header:first-child {
+            margin-top: 0;
+        }
+        
+        .day-icon {
+            background: var(--primary);
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .activity-card {
+            background: var(--bg-white);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: grid;
+            grid-template-columns: 75px 1fr;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(45, 49, 66, 0.06);
+            position: relative;
+        }
+        
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .activity-card:hover::before {
+            opacity: 1;
+        }
+        
+        .activity-card:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        
+        .card-icon {
+            width: 75px;
+            height: 100%;
+            min-height: 85px;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2em;
+            transition: var(--transition);
+        }
+        
+        .activity-card:hover .card-icon {
+            background: #DBEAFE;
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 14px 20px;
+        }
+        
+        .time-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .activity-title {
+            font-size: 1.1em;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .activity-description {
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-size: 0.9em;
+        }
+        
+        /* Enhanced Activity Details */
+        .activity-detail {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .activity-detail:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+        }
+        
+        .activity-detail:last-child {
+            margin-bottom: 0;
+        }
+        
+        .activity-detail h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .activity-detail p {
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .activity-detail ul {
+            margin: 20px 0 20px 25px;
+            color: var(--text-muted);
+        }
+        
+        .activity-detail li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        .activity-detail li::marker {
+            color: var(--accent);
+        }
+        
+        .activity-detail strong {
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+        
+        /* Enhanced Book Now CTA */
+        .cta-section {
+            background: var(--primary);
+            padding: 70px 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+        }
+        
+        .cta-section::before {
+            display: none;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .cta-section p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3em;
+            margin-bottom: 35px;
+        }
+        
+        .book-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            color: var(--primary);
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3em;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .book-btn::before {
+            display: none;
+        }
+        
+        .book-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .book-btn span:first-child {
+            font-size: 1.4em;
+        }
+        
+        /* Progress Indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+                letter-spacing: -0.5px;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .hero-header {
+                padding: 50px 15px 70px;
+                margin-bottom: -40px;
+            }
+            
+            .hero-emoji {
+                font-size: 3em;
+                margin-bottom: 15px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .section {
+                padding: 30px 20px;
+                margin-bottom: 25px;
+                border-radius: 12px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                margin-bottom: 25px;
+                padding-bottom: 15px;
+            }
+            
+            .section-icon {
+                font-size: 2em;
+            }
+            
+            .section-title {
+                font-size: 1.6em;
+            }
+            
+            .slide {
+                height: 300px;
+                font-size: 4em;
+            }
+            
+            .slider-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4em;
+            }
+            
+            .slider-btn.prev { left: 10px; }
+            .slider-btn.next { right: 10px; }
+            
+            .slider-dots {
+                gap: 8px;
+                margin-top: 20px;
+            }
+            
+            .dot {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .dot.active {
+                width: 32px;
+            }
+            
+            .location-description p {
+                font-size: 1em;
+                line-height: 1.7;
+            }
+            
+            .stay-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .stay-image {
+                height: 220px;
+                font-size: 4.5em;
+            }
+            
+            .stay-content {
+                padding: 25px 20px;
+            }
+            
+            .stay-title {
+                font-size: 1.5em;
+            }
+            
+            .stay-description {
+                font-size: 1em;
+            }
+            
+            .stay-features li {
+                font-size: 0.9em;
+                padding: 8px 0;
+            }
+            
+            .timeline {
+                padding-left: 20px;
+            }
+            
+            .timeline::before {
+                width: 2px;
+            }
+            
+            .day-header {
+                font-size: 1.3em;
+                margin: 25px 0 15px 0;
+                gap: 10px;
+            }
+            
+            .day-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1em;
+            }
+            
+            .activity-card {
+                grid-template-columns: 65px 1fr;
+                margin-bottom: 10px;
+                border-radius: 8px;
+            }
+            
+            .card-icon {
+                width: 65px;
+                font-size: 1.9em;
+                min-height: 75px;
+            }
+            
+            .card-content {
+                padding: 12px 15px;
+            }
+            
+            .time-badge {
+                font-size: 0.75em;
+                padding: 3px 10px;
+                margin-bottom: 5px;
+            }
+            
+            .activity-title {
+                font-size: 1em;
+                margin-bottom: 3px;
+            }
+            
+            .activity-description {
+                font-size: 0.85em;
+                line-height: 1.4;
+            }
+            
+            .activity-detail {
+                padding: 20px;
+                margin-bottom: 25px;
+                border-radius: 10px;
+            }
+            
+            .activity-detail h3 {
+                font-size: 1.3em;
+                margin-bottom: 12px;
+            }
+            
+            .activity-detail p {
+                font-size: 0.95em;
+                line-height: 1.7;
+                margin-bottom: 12px;
+            }
+            
+            .activity-detail ul {
+                margin: 15px 0 15px 20px;
+            }
+            
+            .activity-detail li {
+                font-size: 0.9em;
+                margin-bottom: 10px;
+            }
+            
+            .cta-section {
+                padding: 50px 25px;
+                margin-bottom: 25px;
+                border-radius: 12px;
+            }
+            
+            .cta-section h2 {
+                font-size: 2em;
+                margin-bottom: 12px;
+            }
+            
+            .cta-section p {
+                font-size: 1.1em;
+                margin-bottom: 30px;
+            }
+            
+            .book-btn {
+                padding: 16px 35px;
+                font-size: 1.1em;
+                gap: 12px;
+                border-radius: 40px;
+            }
+            
+            .book-btn span:first-child {
+                font-size: 1.3em;
+            }
+        }
+        
+        /* Extra small devices */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7em;
+            }
+            
+            .hero-emoji {
+                font-size: 2.5em;
+            }
+            
+            .section {
+                padding: 25px 15px;
+            }
+            
+            .slide {
+                height: 250px;
+                font-size: 3em;
+            }
+            
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+            
+            .stay-image {
+                height: 180px;
+                font-size: 3.5em;
+            }
+            
+            .activity-card {
+                grid-template-columns: 60px 1fr;
+            }
+            
+            .card-icon {
+                width: 60px;
+                font-size: 1.7em;
+                min-height: 70px;
+            }
+            
+            .card-content {
+                padding: 10px 12px;
+            }
+            
+            .cta-section h2 {
+                font-size: 1.7em;
+            }
+            
+            .cta-section p {
+                font-size: 1em;
+            }
+            
+            .book-btn {
+                padding: 14px 30px;
+                font-size: 1em;
+            }
+        }
+        
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Back to Home Button */
+        .back-home-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-home-btn:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .back-home-btn {
+                padding: 10px 18px;
+                font-size: 0.9em;
+                top: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Home Button -->
+    <a href="index.html" class="back-home-btn">
+        <span>←</span>
+        <span>Back to Home</span>
+    </a>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Hero Header -->
+    <div class="hero-header">
+        <div class="hero-content">
+            <div class="hero-emoji">🎉</div>
+            <h1>Friends & Family Gathering</h1>
+            <p class="subtitle">December 6-7, 2024 | A Weekend to Remember</p>
+            <div style="margin-top: 30px;">
+                <a href="reg.html" class="book-btn">
+                    <span>🎉</span>
+                    <span>Register Now</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Schedule Section -->
+        <div class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">📅</span>
+                <h2 class="section-title">Event Schedule</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="day-header">
+                    <div class="day-icon">☀️</div>
+                    <span>Day 1 - Saturday</span>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🚗</div>
+                    <div class="card-content">
+                        <span class="time-badge">3:00 PM</span>
+                        <h3 class="activity-title">Arrival</h3>
+                        <p class="activity-description">Settle in, get comfortable, and grab your welcome kit!</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🗺️</div>
+                    <div class="card-content">
+                        <span class="time-badge">4:00 PM - 6:00 PM</span>
+                        <h3 class="activity-title">Treasure Hunt</h3>
+                        <p class="activity-description">Team-based activity across the venue with exciting challenges and fun!</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🍪</div>
+                    <div class="card-content">
+                        <span class="time-badge">6:00 PM - 6:30 PM</span>
+                        <h3 class="activity-title">Evening Snacks</h3>
+                        <p class="activity-description">Pani Puri, Vizag Beach style Moori Mixture, Frooti or Appy, Tea and Coffee with Rusks.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🎲</div>
+                    <div class="card-content">
+                        <span class="time-badge">6:30 PM - 8:00 PM</span>
+                        <h3 class="activity-title">Board Games Session</h3>
+                        <p class="activity-description">Choose from classic and modern board games. Multiple game stations available.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🍽️</div>
+                    <div class="card-content">
+                        <span class="time-badge">8:00 PM - 9:00 PM</span>
+                        <h3 class="activity-title">Dinner</h3>
+                        <p class="activity-description">Buffet items: Sweet - Ravva Kesari, Banana, Dal Kichidi, Curd Rice, Rayalseema Gongura Thokku pachadi, Raita, Buttermilk. (Main items will be updated soon)</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🕵️</div>
+                    <div class="card-content">
+                        <span class="time-badge">9:00 PM - 10:00 PM</span>
+                        <h3 class="activity-title">Mafia or Murder Mystery</h3>
+                        <p class="activity-description">Interactive mystery game. Use deduction and strategy to survive!</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🔥</div>
+                    <div class="card-content">
+                        <span class="time-badge">10:00 PM - 12:00/1:00 AM</span>
+                        <h3 class="activity-title">Campfire & Maggi Time</h3>
+                        <p class="activity-description">Gather around the fire in different groups, share stories, sing song. Midnight snacks: Maggi and Cofee, Tea</p>
+                    </div>
+                </div>
+                
+                <div class="day-header">
+                    <div class="day-icon">🌅</div>
+                    <span>Day 2 - Sunday</span>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🏃</div>
+                    <div class="card-content">
+                        <span class="time-badge">6:30 AM - 7:30 AM</span>
+                        <h3 class="activity-title">Morning Run / Photography Slots</h3>
+                        <p class="activity-description">Optional: Join for a morning run or photography session to capture the sunrise.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">☕</div>
+                    <div class="card-content">
+                        <span class="time-badge">7:30 AM - 8:00 AM</span>
+                        <h3 class="activity-title">Breakfast</h3>
+                        <p class="activity-description">Buffet items: Cold Pressed Watermelon Juice, Boiled Eggs, Peanut Butter Jam finger Sandwich, Grilled Veg finger Sandwich, Black and White Chana Salad, Cut Fruits. Along with the Buffet items any one of the following: French Toast, Bread Omelette, Poha, Dosa & Chutney.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">🎮</div>
+                    <div class="card-content">
+                        <span class="time-badge">8:00 AM - 10:00 AM</span>
+                        <h3 class="activity-title">Nostalgia Games / Photography Slots</h3>
+                        <p class="activity-description">Classic childhood games and retro activities. Photographers available for candid shots.</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card">
+                    <div class="card-icon">📸</div>
+                    <div class="card-content">
+                        <span class="time-badge">10:00 AM - 11:00 AM</span>
+                        <h3 class="activity-title">Group Time + Group Photos</h3>
+                        <p class="activity-description">Final gathering with organized group photos. Capture memories that last forever!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Location Section -->
+        <div class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">📍</span>
+                <h2 class="section-title">The Venue</h2>
+            </div>
+            
+            <div class="slider-container">
+               <div class="slider-wrapper" id="sliderWrapper">
+    <div class="slide">
+        <img src="./images/6.jpeg" alt=🏞️>
+    </div>
+    <div class="slide">
+        <img src="./images/2.jpeg" alt=🌳>
+    </div>
+    <div class="slide">
+        <img src="./images/3.jpeg" alt=🏡>
+    </div>
+    <div class="slide">
+        <img src="./images/4.jpeg" alt=🌅>
+    </div>
+    <div class="slide">
+        <img src="./images/5.jpeg" alt=⛰️>
+    </div>
+</div>
+                
+                <button class="slider-btn prev" onclick="moveSlide(-1)" aria-label="Previous slide">‹</button>
+                <button class="slider-btn next" onclick="moveSlide(1)" aria-label="Next slide">›</button>
+            </div>
+            
+            <div class="slider-dots" id="sliderDots"></div>
+            
+            <div class="location-description">
+                <p>Nestled in the serene countryside, this venue offers the perfect escape from the hustle and bustle of city life. Surrounded by lush greenery, this picturesque location provides a tranquil backdrop for our gathering.</p>
+                <p>The property features outdoor areas for activities, cozy indoor spaces for games and conversations, and comfortable accommodations for all guests. With stunning sunrise and sunset views, multiple fire pit areas, and walking trails, every moment here becomes a memory worth cherishing.</p>
+                <p>Whether you're exploring the grounds, relaxing by the campfire, or simply enjoying the fresh air, this venue offers the ideal setting for reconnecting with friends and family in nature's embrace.</p>
+            </div>
+        </div>
+        
+        <!-- Stay Types Section -->
+<div class="section fade-in">
+    <div class="section-header">
+        <span class="section-icon">🏠</span>
+        <h2 class="section-title">Stay Types</h2>
+    </div>
+   
+    <div class="stay-grid">
+        <div class="stay-card">
+            <div class="stay-image">
+                <img src="./images/3.jpeg" alt="Couples Stay" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            <div class="stay-content">
+                <h3 class="stay-title">Couples Stay - Premium</h3>
+                <p class="stay-description">Perfect for couples looking for a romantic getaway with friends and family. Enjoy privacy while being part of the group experience.</p>
+                <ul class="stay-features">
+                    <li>Private room with King bed</li>
+                    <li>Attached bathroom facilities</li>
+                    <li>Balcony or garden view</li>
+                </ul>
+            </div>
+        </div>
+       
+        <div class="stay-card">
+            <div class="stay-image">
+                <img src="./images/2.jpeg" alt="Solo Stay" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            <div class="stay-content">
+                <h3 class="stay-title">Solo Stay</h3>
+                <p class="stay-description">Ideal for solo travelers who want to be part of the fun while having their own comfortable space to retreat to.</p>
+                <ul class="stay-features">
+                    <li>Cozy shared room options</li>
+                    <li>Dedicated bathroom facilities</li>
+                    <li>Perfect for making new friends</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- Activity Details Section -->
+        <div class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">🎯</span>
+                <h2 class="section-title">Activity Details</h2>
+            </div>
+            
+            <div class="activity-detail">
+                <h3>🗺️ Treasure Hunt </h3>
+                <p>Get ready for an exciting team-based activity that will take you across the entire venue! This isn't just any treasure hunt - it's a carefully designed experience that combines problem-solving, teamwork, and exploration.</p>
+                <p><strong>What to expect:</strong></p>
+                <ul>
+                    <li>Teams of 4-6 people will be formed (feel free to choose your teammates or we'll create balanced groups)</li>
+                    <li>Each team receives a starter clue that leads to the next location</li>
+                    <li>Clues range from riddles and puzzles to physical challenges and photo tasks</li>
+                    <li>Explore hidden corners of the venue you might otherwise miss</li>
+                    <li>All clues are designed to be fun and accessible - no special skills required</li>
+                </ul>
+                </div>
+            
+            <div class="activity-detail">
+                <h3>🎲 Board Games Session</h3>
+                <p>Whether you're a strategy mastermind, a word wizard, or just enjoy casual fun, our board game collection has something for everyone!</p>
+                <p><strong>Available games include:</strong></p>
+                <ul>
+                    <li>Classic games: Scotland Yard, Carroms, Monopoly, Chess, Cards</li>
+                    <li>Quick games: Uno, Hungry frogs, Strike 4, Othello</li>
+                    <li>And many more!</li>
+                </ul>
+                <p>We'll have multiple game stations set up so everyone can play what they enjoy. Feel free to move between games, teach others your favorites, or learn something new. Light snacks and drinks will be available throughout.</p>
+            </div>
+            
+            <div class="activity-detail">
+                <h3>🕵️ Mafia / Murder Mystery (You can play only one)</h3>
+                <p>One of the most anticipated activities of the evening! This social deduction game brings everyone together for an hour of intrigue, strategy, and lots of laughter.</p>
+                <p><strong>How it works:</strong></p>
+                <ul>
+                    <li>Everyone receives a secret role - you might be an innocent villager, a detective, a doctor, or the mafia!</li>
+                    <li>The mafia tries to eliminate villagers without being caught</li>
+                    <li>Villagers must work together to identify and vote out the mafia members</li>
+                    <li>Special roles have unique powers to help or hinder the investigation</li>
+                    <li>Expect dramatic accusations, clever alibis, and unexpected twists!</li>
+                </ul>
+                <p>Our experienced game master will guide everyone through the rules, so both newcomers and veterans can enjoy. The best part? Watching your friends try to bluff their way through!</p>
+            </div>
+            
+            <div class="activity-detail">
+                <h3>🔥 Campfire Night</h3>
+                <p>The perfect way to end our first day together. As darkness falls and the stars come out, we'll gather around the warmth of the campfire for an evening of connection and conversation.</p>
+                <p><strong>Activities include:</strong></p>
+                <ul>
+                    <li>Sharing stories, memories, and experiences</li>
+                    <li>Group singing (acoustic guitars available!)</li>
+                    <li>Small group conversations in different time slots</li>
+                    <li>Maggi, Coffee, Tea throughout</li>
+                </ul>
+                <p>We'll split into smaller groups to create more intimate settings - perfect for deeper conversations or just relaxing with close friends. Feel free to move between groups or stay put in your cozy spot.</p>
+            </div>
+            
+            <div class="activity-detail">
+                <h3>🎮 Nostalgia Games</h3>
+                <p>Take a trip down memory lane with games and activities from our childhood! This session is all about reliving the simple joys that brought us happiness growing up.</p>
+                <p><strong>Featured activities:</strong></p>
+                <ul>
+                    <li>Traditional outdoor games: Tag, Hide & Seek, Red Light Green Light</li>
+                    <li>Playground favorites: Jump rope, hopscotch, four square</li>
+                    <li>Indoor classics: Musical chairs, Dumb charades</li>
+                </ul>
+                <p>Professional photographers will be capturing candid moments throughout the session. Let loose, have fun, and don't worry about looking silly - the best photos come from genuine joy and laughter!</p>
+            </div>
+            
+            <div class="activity-detail">
+                <h3>📸 Group Photos & Farewell</h3>
+                <p>Our final hour together deserves to be perfectly captured! This organized photo session ensures we have beautiful keepsakes from our time together.</p>
+                <p><strong>Photo sessions include:</strong></p>
+                <ul>
+                    <li>Full group photo with everyone together</li>
+                    <li>Family unit photos</li>
+                    <li>Friend circle groupings</li>
+                    <li>Candid shots during free mingling time</li>
+                    <li>Individual or couple portraits upon request</li>
+                </ul>
+                <p>All photos will be professionally edited and shared within a week after the event. This is also the time to exchange contact information, make plans to stay connected, and say your goodbyes (though hopefully just "see you soon" instead!).</p>
+            </div>
+        </div>
+
+<div class="activity-detail">
+    <h3>📋 Rules and Regulations</h3>
+    <p>To ensure everyone has a safe, enjoyable, and memorable experience, please familiarize yourself with the following guidelines. These rules are designed to create a welcoming environment where all participants can fully enjoy the activities and each other's company.</p>
+    
+    <p><strong>General Conduct:</strong></p>
+    <ul>
+        <li>Respect all participants, venue staff, and property at all times</li>
+        <li>Follow the event schedule to ensure smooth transitions between activities</li>
+        <li>Mobile phones on silent/vibrate during group activities to maintain engagement</li>
+        <li>No smoking inside any indoor areas - designated outdoor zones only</li>
+        <li>Strictly No Alcohol consumption</li>
+    </ul>
+    
+    <p>By participating in this event, you agree to follow these guidelines and contribute to creating a positive, memorable experience for everyone. Questions about any rules? Please reach out to the organizing team - we're here to help!</p>
+</div>
+
+        <!-- CTA Section -->
+        <div class="cta-section fade-in">
+            <div class="cta-content">
+                <h2>Ready to Join Us?</h2>
+                <p>Secure your spot for this unforgettable weekend getaway!</p>
+                <a href="reg.html" class="book-btn">
+                    <span>🎉</span>
+                    <span>Register Now</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Image Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        const dotsContainer = document.getElementById('sliderDots');
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+        
+        function updateSlider() {
+            const sliderWrapper = document.getElementById('sliderWrapper');
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            updateSlider();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+        
+        setInterval(() => moveSlide(1), 5000);
+        
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+        
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
